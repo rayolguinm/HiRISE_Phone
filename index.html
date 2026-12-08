@@ -1207,7 +1207,7 @@ html.lock,html.lock body{overflow:hidden!important}
 
 <div class="pd-panel"><div class="pd-ph"><span class="pd-pt">Output ranking</span><span class="pd-pm" id="pdRankMeta"></span></div>
 <div class="pd-bars" id="pdRank"></div>
-<div class="pd-note">DTMs credited to each producer in view, highest first.</div></div>
+<div class="pd-note">DTMs credited to each producer in view, highest first. Counts public releases only: R@y delivered 60, and 20 are awaiting public release.</div></div>
 </div>
 
 <div class="pd-panel"><div class="pd-ph"><span class="pd-pt">Quality, DTM by DTM</span><span class="pd-pm">lower is better</span></div>
@@ -1326,6 +1326,8 @@ html.lock,html.lock body{overflow:hidden!important}
       const b = H('b', '', t); const num = H('span', 'pd-num', b, big); if (of) H('small', '', b, of);
       H('span', 'pd-kl', t, label); H('p', '', t, sub); return num;
     };
+    const del = tile('60', 'DTMs delivered', 'Total delivered', '40 public so far and compared below; 20 awaiting public release', true);
+    countUp(del, 60, 0, '');
     [0, 1].forEach(mi => {
       const m = MET[mi], board = qualityBoard(rows, m.i), mine = board.find(o => o.p === ME);
       const all = rows.map(r => r[m.i]).filter(v => v != null);
@@ -1337,8 +1339,6 @@ html.lock,html.lock body{overflow:hidden!important}
     const k = cnt.findIndex(o => o.p === ME), myN = k >= 0 ? cnt[k].n : 0;
     if (k >= 0) tile(ord(k + 1), 'of ' + cnt.length, 'DTM output', `${myN} of ${rows.length.toLocaleString('en-US')} DTMs in view (${Math.round(myN / rows.length * 100)}%)`, k < 3);
     else tile('0', '', 'DTM output', 'None of my DTMs fall in this view', false);
-    const num = tile(String(myN), 'public', 'My DTMs in view', '60 delivered in total; 40 public so far', false);
-    countUp(num, myN, 0, '');
   }
 
   /* ---------- cumulative output line ---------- */
